@@ -5,7 +5,11 @@
 | Référence | NOTE-RFA-001 — v001 draft 1 |
 | Date | 17 novembre 2026 |
 | Objet | Remboursement d'une dépense payée par le chauffeur avec sa CB personnelle : processus, écritures comptables, compte de contrepartie, et réponses aux questions de l'équipe de développement |
-| Rattachement | DEP-001 v002 draft 4 (Principes et guide de traitement des dépenses professionnelles) ; Annexe C du SIC « Frais professionnels » draft 8 ; fiche `STAIRLING_Event_Payload_FACTURE_ACHAT_v001_draft_4.md` ; CESA art. 14 |
+| Rattachement | DEP-001 v002 draft 4 (Principes et guide de traitement des dépenses professionnelles) ; Annexe C du SIC « Frais professionnels » draft 8 ; fiche `STAIRLING_Event_Payload_FACTURE_ACHAT_v001_draft_4.md` ; CESA art. 14 || Compte | Libellé | Débit | Crédit |
+|---|---|---|---|
+| 6061DUPONT | Carburant — DUPONT | 60,00 | |
+| 44566 | TVA déductible 20 % | 12,00 | |
+| 4211DUPONT | Frais professionnels à rembourser | | 72,00 |
 | Destinataires | Direction, DAF, comptable interne, expert-comptable, équipe de développement |
 | Statut | Document de travail. Les écritures de l'Annexe C restent une proposition soumise à l'expert-comptable (Annexe C § 1.3) |
 

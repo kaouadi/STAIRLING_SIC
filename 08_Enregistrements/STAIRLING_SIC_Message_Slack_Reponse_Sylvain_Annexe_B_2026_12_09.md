@@ -55,16 +55,16 @@ Conséquences pour le moteur : la régularisation est un marquage de l'écriture
 
 *2. Écart qui reste au 47190*
 Cet écart correspond à des frais supplémentaires qu'Uber facture en plus des 25 %, et que nous n'avons pas encore identifiés. À titre d'exemple, sur la semaine que j'ai analysée en août, ils faisaient 27,6 k€ pour 28 929 courses, soit environ 0,95 € par course. Ce calcul n'est donné qu'à titre d'exemple : ce n'est pas un tarif d'Uber, et il ne sert pas de base aux écritures. Le barème demandé à Théo doit dire ce que sont ces frais.
-Aujourd'hui, la commission provisoire est la différence entre le chiffre d'affaires et le revenu d'activité du chauffeur, et elle ne contient pas ces frais. Le draft_26 de l'annexe (§ 8.5, « Cas d'Uber ») les provisionne à part, dans deux comptes créés pour Uber : le 40820UBER, compte des frais supplémentaires provisoires en attente de relevé (racine 4082), et la charge 62281{NOM}.
-• *Chaque jour* : l'écriture journalière ajoute à la commission provisoire les frais supplémentaires de chaque chauffeur, soit son nombre de courses multiplié par un montant par course. Débit 62281{NOM}, crédit 40820UBER, avec la TVA autoliquidée (445200 et 44566UE), au journal HA-UBER (écriture E6). Ces frais viennent en déduction de la base de la commission coopérative.
-• *Au relevé* : le 40810UBER et le 40820UBER sont soldés ensemble contre le 40100UBER. Seul l'écart qui subsiste passe au 47190UBER (écriture E7).
-• *Après analyse* : si cet écart résiduel correspond à des frais supplémentaires, il est réparti par chauffeur selon son nombre de courses et imputé au 62281{NOM}, avec régularisation de la commission coopérative (écriture E8).
+Aujourd'hui, la commission provisoire est la différence entre le chiffre d'affaires et le revenu d'activité du chauffeur, et elle ne contient pas ces frais. Le draft_26 de l'annexe (§ 8.3, et exemple des quatre courses au § 8.4) les provisionne à part, dans deux comptes créés pour Uber : le 40820UBER, compte des frais supplémentaires provisoires en attente de relevé (racine 4082), et la charge 62281{NOM}.
+• *Chaque jour* : l'écriture journalière ajoute à la commission provisoire les frais supplémentaires de chaque chauffeur, soit son nombre de courses multiplié par un montant par course. Débit 62281{NOM}, crédit 40820UBER, avec la TVA autoliquidée (445200 et 44566UE), au journal HA-UBER (écritures R1-b et R2-b). Ces frais viennent en déduction de la base de la commission coopérative.
+• *Au relevé* : le 40810UBER et le 40820UBER sont soldés ensemble contre le 40100UBER. Seul l'écart qui subsiste passe au 47190UBER (écriture R3-b).
+• *Après analyse* : si cet écart résiduel correspond à des frais supplémentaires, il est réparti par chauffeur selon son nombre de courses et imputé au 62281{NOM}, avec régularisation de la commission coopérative (écriture E6).
 Le montant par course est un paramètre de la plateforme, à arrêter par la DAF. Tant qu'il n'est pas arrêté, il est nul : rien n'est imputé aux chauffeurs et l'écart reste au 47190UBER, comme aujourd'hui.
 Première question : ce traitement est-il faisable de ton côté, et sous quel délai ?
 Deuxième question : j'ai besoin de savoir si Uber retient vraiment ces frais sur ses virements. Peux-tu me donner, pour quelques semaines récentes :
 • le chiffre d'affaires de la semaine, le montant du relevé de compte et le virement reçu ;
 • le solde du 40100UBER et celui du 41100UBER après le virement.
-Dis-moi aussi comment le moteur répartit le virement entre ces deux comptes. La règle du draft_26 (§ 8.5, « Virement différent du relevé », écriture E9) : la créance 41100UBER est soldée en entier, et le 40100UBER est débité de la retenue réelle, soit la créance moins le virement reçu. L'écart reste au 40100UBER, sans produit ni charge.
+Dis-moi aussi comment le moteur répartit le virement entre ces deux comptes. La règle du draft_26 (§ 8.5, « Virement différent du relevé », écriture E7) : la créance 41100UBER est soldée en entier, et le 40100UBER est débité de la retenue réelle, soit la créance moins le virement reçu. L'écart reste au 40100UBER, sans produit ni charge.
 
 *3. Compte 47170*
 • Le document de commission seul ne suffit pas : il faut un total de chiffre d'affaires qui vienne de la plateforme. Chez Uber, ce total se calcule à partir du montant de TVA indiqué au relevé de compte : chiffre d'affaires HT = TVA ÷ 10 %, et chiffre d'affaires TTC = HT + TVA. Tant qu'une plateforme ne fournit pas de quoi établir ce total, on ne passe pas d'écriture au 47170 : l'écart de chiffre d'affaires se contrôle par le solde du 41100 après le virement.
@@ -144,10 +144,10 @@ Conséquences :
 - Le montant de 0,95 € par course est donné à titre d'exemple : ce n'est pas un tarif communiqué par Uber, et il ne sert pas de base aux écritures. Il vient de la note du 21 août 2026 : (178 360,18 − 150 768,57) ÷ 28 929 courses = 0,954 €, sur la seule semaine du 27 juillet au 2 août.
 - Sur cette même semaine, Uber a conservé environ 141 000 € sur ses encaissements, pour une facture de 178 360 €. Il n'est donc pas établi que ces frais soient retenus sur les virements, ni que la recette correspondante figure dans le chiffre d'affaires facturé.
 - Trois options ont été examinées : intégrer les frais supplémentaires à la commission provisoire (option A) ; les enregistrer au relevé de compte (option B) ; les intégrer au provisoire, puis constater au relevé l'écart supplémentaire (option C).
-- Décision du 9 décembre : l'option C, avec des comptes séparés. Les frais sont provisionnés chaque jour au 40820UBER par le débit du 62281{NOM}, soldés au relevé avec le 40810UBER, et l'écart résiduel passe au 47190UBER (Annexe B draft_26, § 8.5, écritures E6 à E8).
+- Décision du 9 décembre : l'option C, avec des comptes séparés. Les frais sont provisionnés chaque jour au 40820UBER par le débit du 62281{NOM}, soldés au relevé avec le 40810UBER, et l'écart résiduel passe au 47190UBER (Annexe B draft_26, § 8.3 ; écritures R1-b, R2-b, R3-b et R5-b du § 8.4 ; écriture E6 du § 8.5).
 - Le montant par course est un paramètre arrêté par la DAF. Tant qu'il n'est pas arrêté, il est nul : rien n'est imputé aux chauffeurs tant que le barème et la retenue réelle d'Uber ne sont pas connus.
 - Hypothèses à valider : la provision journalière plutôt qu'au relevé ; la déduction des frais de la base de la commission coopérative ; l'autoliquidation de leur TVA ; le numéro 62281.
-- Virement différent du relevé : la créance 41100UBER est soldée en entier et le 40100UBER est débité de la retenue réelle ; l'écart reste au 40100UBER, sans produit ni charge (draft_26, § 8.5, écriture E9). Un solde créditeur est une position d'attente, à expliquer par Uber ; son traitement à la clôture relève de l'expert-comptable.
+- Virement différent du relevé : la créance 41100UBER est soldée en entier et le 40100UBER est débité de la retenue réelle ; l'écart reste au 40100UBER, sans produit ni charge (draft_26, § 8.5, écriture E7). Un solde créditeur est une position d'attente, à expliquer par Uber ; son traitement à la clôture relève de l'expert-comptable.
 - Questions posées à Sylvain : faisabilité et délai ; chiffre d'affaires, relevé, virement et soldes du 40100UBER et du 41100UBER sur quelques semaines ; répartition du virement par le moteur.
 
 ### 3.3 Chiffre d'affaires du relevé Uber (question 3)
@@ -173,7 +173,9 @@ Le draft_24 est archivé.
 Le draft_26 ajoute au draft_25 :
 
 - les comptes 40820UBER (frais supplémentaires provisoires, racine 4082) et 62281{NOM} (§ 2.2, § 3, § 4.3 et § 8.3) ;
-- § 8.5 : sous-section « Virement différent du relevé » (écriture E9) et sous-section « Cas d'Uber — frais supplémentaires autres » (écritures E6 à E8) ;
+- § 8.3 : principe des frais supplémentaires autres d'Uber (constat, décision, traitement au relevé, portée) ;
+- § 8.4 : les frais sont intégrés aux écritures journalières de l'exemple des quatre courses, pour 1,00 € par course à titre d'illustration (R1-b, R2-b), soldés au relevé (R3-b) et repris pour la course D (R5-b) ; le relevé passe à 43,00 €, le virement à 111,00 € et la commission coopérative à 14,55 € ; grands livres du § 4.5 et bouclage du § 8.6 alignés ;
+- § 8.5 : écriture E6 (écart résiduel qualifié de frais supplémentaires) et sous-section « Virement différent du relevé » (écriture E7) ;
 - § 9.1 : renvoi à la règle du virement ;
 - § 2.1 : codes plateformes 6 (LeCab) et 7 (Allocab), avec leurs journaux. Sylvain utilisait le 8 pour Allocab : le 7 est retenu pour ne pas sauter de numéro ;
 - § 8.15 : points 17 (frais supplémentaires d'Uber), 18 (virement différent du relevé) et 19 (codes plateformes 6 et 7).

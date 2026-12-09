@@ -80,7 +80,7 @@ Un document calculé (brut − net) ne justifie ni la charge définitive, ni une
 • si la plateforme est établie en France (c'est le cas d'Allocab, à vérifier pour LeCab), le montant retenu est TTC : TVA calculée en dedans, portée au 445860, sans aucune déduction avant la facture.
 
 *6. Codes plateforme*
-Je confirme 6 pour LeCab et 8 pour Allocab, avec les journaux VT-LECAB / HA-LECAB et VT-ALLOCAB / HA-ALLOCAB. Je les ajouterai à l'annexe. À quoi sert le 7 chez vous ? Il ne reste que neuf codes possibles.
+Je confirme 6 pour LeCab. Pour Allocab, je retiens le 7 et non le 8, pour ne pas sauter de numéro : il ne reste que neuf codes possibles. Les journaux sont VT-LECAB / HA-LECAB et VT-ALLOCAB / HA-ALLOCAB. Les comptes Allocab sont donc à renuméroter (70681… devient 70671…) ; tout 2026 étant au brouillon, cela se fait en régénérant les pièces. Les deux codes sont dans le draft_26 (§ 2.1). Si le 7 est déjà utilisé chez vous, dis-le-moi avant de renuméroter.
 
 *7. Changement d'objet du 445710*
 Oui, les nouveaux comptes s'appliquent à tout 2026. Il faut régénérer les pièces plutôt que renommer les comptes en place : les trois numéros permutent (ancien 445720 → 445710, ancien 445730 → 445720, ancien 445710 → 445730). Contrôle après reprise : chaque mois, le solde du 445730 est égal à celui du 44566CAE.
@@ -175,7 +175,8 @@ Le draft_26 ajoute au draft_25 :
 - les comptes 40820UBER (frais supplémentaires provisoires, racine 4082) et 62281{NOM} (§ 2.2, § 3, § 4.3 et § 8.3) ;
 - § 8.5 : sous-section « Virement différent du relevé » (écriture E9) et sous-section « Cas d'Uber — frais supplémentaires autres » (écritures E6 à E8) ;
 - § 9.1 : renvoi à la règle du virement ;
-- § 8.15 : points 17 (frais supplémentaires d'Uber) et 18 (virement différent du relevé).
+- § 2.1 : codes plateformes 6 (LeCab) et 7 (Allocab), avec leurs journaux. Sylvain utilisait le 8 pour Allocab : le 7 est retenu pour ne pas sauter de numéro ;
+- § 8.15 : points 17 (frais supplémentaires d'Uber), 18 (virement différent du relevé) et 19 (codes plateformes 6 et 7).
 
 Le draft_25 est archivé.
 
@@ -187,7 +188,7 @@ Le draft_25 est archivé.
 | Question 3 | Délais proposés (10 de M+1, 30 jours) à valider ; vérifier que la TVA du relevé Uber est entièrement au taux de 10 % |
 | Question 4 | Factures FreeNow depuis janvier ; date de déduction de la TVA à valider par l'expert-comptable |
 | Question 5 | Lieu d'établissement de LeCab ; factures ou relevés de commission à demander à LeCab et à Allocab |
-| Question 6 | Codes 6 (LeCab) et 8 (Allocab) à porter dans l'annexe ; usage du code 7 |
+| Question 6 | Codes 6 (LeCab) et 7 (Allocab) portés dans l'annexe draft_26 ; vérifier que le 7 n'est pas déjà utilisé dans le moteur, puis renuméroter Allocab du 8 au 7 |
 | Question 8 | Taux de 10 % sur les frais d'annulation et sur les péages refacturés à confirmer par l'expert-comptable |
 | Question 9 | Contrat Fleet Partners à obtenir |
 | Planning | Jour de la régularisation mensuelle ; sort d'une pièce arrivée après la fin de l'année (la régularisation mensuelle ne couvre que l'année en cours) ; plateformes sans relevé hebdomadaire ; course à cheval sur deux jours |

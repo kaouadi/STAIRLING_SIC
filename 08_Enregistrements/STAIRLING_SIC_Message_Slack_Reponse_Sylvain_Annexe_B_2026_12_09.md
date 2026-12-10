@@ -75,9 +75,13 @@ Dis-moi aussi comment le moteur répartit le virement entre ces deux comptes. La
 • Je confirme : TVA au 445860 chaque jour, hors CA3, puis déduction au 445660 à la réception de la facture, pour le montant facturé. Je fais valider la date de déduction par l'expert-comptable.
 
 *5. LeCab et Allocab sans facture*
-Un document calculé (brut − net) ne justifie ni la charge définitive, ni une déduction de TVA. La pièce attendue est une facture ou un relevé de commission émis par la plateforme : il faut les leur demander. En attendant :
-• la commission calculée reste provisoire, au 40810 ;
-• si la plateforme est établie en France (c'est le cas d'Allocab, à vérifier pour LeCab), le montant retenu est TTC : TVA calculée en dedans, portée au 445860, sans aucune déduction avant la facture.
+Le compte provisoire 40810 existe parce que nous calculons la commission nous-mêmes, par différence entre le chiffre d'affaires et le revenu d'activité du chauffeur. Ce calcul n'est pas une pièce du fournisseur : il ne justifie ni la charge définitive, ni une déduction de TVA. Quand la plateforme nous facture sa commission, il n'y a plus rien à provisionner.
+• *Allocab* nous fournit deux séries de pièces : les factures de vente aux clients, qu'elle émet en notre nom comme mandataire de facturation, et ses factures d'achat pour la commission. Les factures de vente alimentent le journal VT-ALLOCAB, les factures d'achat le journal HA-ALLOCAB.
+• Si la facture d'achat est disponible à J+1, elle entre dans l'écriture journalière, sans compte provisoire : débit 62267{NOM} (commission HT) et 445660 (TVA déductible), crédit 40100ALLOCAB (TTC). Ni le 40810ALLOCAB ni le 445860 ne sont utilisés. Si elle arrive plus tard, on provisionne comme pour FreeNow (point 4), puis on solde à réception.
+• Exemple : 110,00 € TTC de courses (100,00 HT + 10,00 de TVA), facture de commission de 24,00 € TTC (20,00 HT + 4,00 de TVA). Commission coopérative : (100,00 − 20,00) × 15 % = 12,00 €. Virement attendu : 110,00 − 24,00 = 86,00 €, qui solde le 41100ALLOCAB et le 40100ALLOCAB.
+• Le calcul par différence reste utile comme contrôle. J'ai constaté des écarts sur ces factures : on enregistre la facture telle qu'elle est, sans écriture d'ajustement, et l'écart avec le calcul part en revue. Une facture fausse se corrige par un avoir ou une facture rectificative d'Allocab. Un virement différent du total des factures suit la règle du point 2 (l'écart reste au 40100ALLOCAB).
+• *LeCab* : il faut lui demander par écrit une facture ou un relevé de commission. En attendant, la commission calculée reste provisoire, au 40810LECAB, sans aucune déduction de TVA. Si LeCab est établie en France (à vérifier), le montant retenu est TTC : TVA calculée en dedans, portée au 445860, hors CA3, puis virée au 445660 à réception de la facture. Si elle est établie à l'étranger, on autoliquide, comme pour Uber.
+Le draft_26 de l'annexe est complété (§ 8.3, « Origine de la commission provisoire », écritures A1 et A2). Deux questions : à quel rythme recevez-vous les factures d'achat d'Allocab, et quel taux de TVA portent-elles ?
 
 *6. Codes plateforme*
 Je confirme 6 pour LeCab. Pour Allocab, je retiens le 7 et non le 8, pour ne pas sauter de numéro : il ne reste que neuf codes possibles. Les journaux sont VT-LECAB / HA-LECAB et VT-ALLOCAB / HA-ALLOCAB. Les comptes Allocab sont donc à renuméroter (70681… devient 70671…) ; tout 2026 étant au brouillon, cela se fait en régénérant les pièces. Les deux codes sont dans le draft_26 (§ 2.1). Si le 7 est déjà utilisé chez vous, dis-le-moi avant de renuméroter.
@@ -92,7 +96,7 @@ Oui, les nouveaux comptes s'appliquent à tout 2026. Il faut régénérer les pi
 • Péage à taux inconnu : on n'extrait pas de TVA par présomption. En vente, le taux est celui de la facture client (10 %) ; s'il est illisible, la pièce part en revue humaine.
 
 *9. Fleet Partners*
-Je n'ai pas encore la réponse. J'ai besoin du contrat entre Stairling Union et Fleet Partners pour fixer la nature, le taux, la base et le rythme. Je reviens vers toi dès que je l'ai.
+Ce point dépend de l'expert-comptable : c'est lui qui fournira le schéma adapté (nature de la prestation, taux de TVA, base et rythme de facturation). Je te le transmets dès que je l'ai.
 
 Bonne journée,
 Karim
@@ -178,7 +182,8 @@ Le draft_26 ajoute au draft_25 :
 - § 8.5 : écriture E6 (écart résiduel qualifié de frais supplémentaires) et sous-section « Virement différent du relevé » (écriture E7) ;
 - § 9.1 : renvoi à la règle du virement ;
 - § 2.1 : codes plateformes 6 (LeCab) et 7 (Allocab), avec leurs journaux. Sylvain utilisait le 8 pour Allocab : le 7 est retenu pour ne pas sauter de numéro ;
-- § 8.15 : points 17 (frais supplémentaires d'Uber), 18 (virement différent du relevé) et 19 (codes plateformes 6 et 7).
+- § 8.3 : sous-section « Origine de la commission provisoire — plateforme qui facture sa commission ». Le 40810 tient à la méthode de calcul (chiffre d'affaires moins revenu d'activité) ; une plateforme qui adresse une facture d'achat, comme Allocab, est enregistrée directement au 40100 (écritures A1 et A2) ; renvoi au § 4.4 ;
+- § 8.15 : points 17 (frais supplémentaires d'Uber), 18 (virement différent du relevé), 19 (codes plateformes 6 et 7), 20 (conformité des comptes 622 au plan comptable général) et 21 (plateforme qui facture sa commission, Allocab).
 
 Le draft_25 est archivé.
 
@@ -189,8 +194,8 @@ Le draft_25 est archivé.
 | Question 2 | Nature et barème des frais supplémentaires d'Uber (Théo) ; retenue réelle d'Uber sur plusieurs semaines (soldes du 40100UBER et du 41100UBER) ; montant par course à arrêter par la DAF ; hypothèses du draft_26 à valider (base de la commission coopérative, TVA, compte 62281) ; traitement à la clôture d'un solde créditeur du 40100UBER |
 | Question 3 | Délais proposés (10 de M+1, 30 jours) à valider ; vérifier que la TVA du relevé Uber est entièrement au taux de 10 % |
 | Question 4 | Factures FreeNow depuis janvier ; date de déduction de la TVA à valider par l'expert-comptable |
-| Question 5 | Lieu d'établissement de LeCab ; factures ou relevés de commission à demander à LeCab et à Allocab |
+| Question 5 | Allocab : rythme d'émission, taux de TVA et détail par chauffeur des factures d'achat ; nature et montant des écarts constatés sur ces factures, seuil de mise en revue ; mandat de facturation écrit à retrouver ; LeCab : lieu d'établissement, facture ou relevé de commission à demander par écrit ; règle de déduction de la TVA (facture obligatoire, délai au 31 décembre de la deuxième année) à confirmer par l'expert-comptable |
 | Question 6 | Codes 6 (LeCab) et 7 (Allocab) portés dans l'annexe draft_26 ; vérifier que le 7 n'est pas déjà utilisé dans le moteur, puis renuméroter Allocab du 8 au 7 |
 | Question 8 | Taux de 10 % sur les frais d'annulation et sur les péages refacturés à confirmer par l'expert-comptable |
-| Question 9 | Contrat Fleet Partners à obtenir |
+| Question 9 | Schéma comptable de la facture à Fleet Partners à obtenir de l'expert-comptable (nature, taux de TVA, base, rythme), puis à transmettre à Sylvain |
 | Planning | Jour de la régularisation mensuelle ; sort d'une pièce arrivée après la fin de l'année (la régularisation mensuelle ne couvre que l'année en cours) ; plateformes sans relevé hebdomadaire ; course à cheval sur deux jours |

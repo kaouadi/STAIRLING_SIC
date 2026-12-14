@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Types de notes de frais : liste proposée</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm 12mm; }
+  body { font-family: "Roboto", "Helvetica Neue", Arial, sans-serif; color: #111; font-size: 9.5pt; margin: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #111; padding-bottom: 8px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 12pt; }
+  .logo svg { width: 22px; height: 22px; }
+  .kicker { letter-spacing: .14em; font-size: 7pt; color: #555; text-transform: uppercase; margin-top: 10px; }
+  h1 { font-size: 16.5pt; margin: 3px 0 4px; }
+  .sub { margin: 0 0 10px; color: #333; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 7pt; letter-spacing: .1em; color: #555; font-weight: 500; padding: 5px 4px; border-bottom: 1.5px solid #111; }
+  td { padding: 5px 4px; border-bottom: 1px solid #e3e3e3; vertical-align: top; }
+  td:first-child { width: 34%; font-weight: 500; }
+  td:not(:first-child) { width: 33%; font-size: 8pt; color: #444; }
+  small { font-weight: 400; color: #555; font-size: 7.5pt; }
+  tr.conf td { background: #e8f0fb; }
+  .b { display: inline-block; font-size: 7pt; font-weight: 500; border-radius: 8px; padding: 1px 6px; margin-right: 4px; }
+  .ok { background: #dcf3e2; color: #17713a; }
+  .no { background: #fde0de; color: #b3261e; }
+  .man { background: #fdecc8; color: #8a5a00; }
+  .def { background: #ececec; color: #333; }
+  .tri { color: #c98a00; font-size: 8pt; }
+  .legend { margin-top: 8px; font-size: 7.8pt; color: #333; line-height: 1.45; }
+  .legend p { margin: 3px 0; }
+  .sq { display: inline-block; width: 9px; height: 9px; background: #e8f0fb; border: 1px solid #b9cbe6; vertical-align: -1px; margin-right: 3px; }
+  .foot { display: flex; justify-content: space-between; border-top: 1px solid #ddd; margin-top: 10px; padding-top: 5px; font-size: 7pt; color: #777; }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo"><svg viewBox="0 0 24 24"><path d="M2 22 L8 14 H22 V22 Z M2 10 V2 H22 L16 10 Z" fill="#111"/></svg>Stairling</div>
+</div>
+<div class="kicker">Notes de frais · Super App Chauffeurs</div>
+<h1>Types de notes de frais : liste proposée</h1>
+<p class="sub">Proposition de liste des types de notes de frais, basée sur le guide DEP-001 v002 draft 4, avec le remboursement selon le régime du chauffeur.</p>
+
+<table>
+<thead><tr><th>TYPE</th><th>RÉGIME FORFAITAIRE</th><th>RÉGIME FRAIS RÉELS</th></tr></thead>
+<tbody>
+<tr><td>Stationnement</td><td><span class="b ok">Remboursée</span></td><td><span class="b ok">Remboursée</span></td></tr>
+<tr><td>Péage</td><td><span class="b ok">Remboursée</span></td><td><span class="b ok">Remboursée</span></td></tr>
+<tr><td>Fournitures clients <small>(eau, mouchoirs)</small></td><td><span class="b ok">Remboursée</span></td><td><span class="b ok">Remboursée</span></td></tr>
+<tr><td>Équipement de confort <small>(GPS, dashcam, support, tapis)</small></td><td><span class="b ok">Remboursée</span> immobilisé au-delà de 500 € HT</td><td><span class="b ok">Remboursée</span> immobilisé au-delà de 500 € HT</td></tr>
+<tr><td>Téléphonie <small>(abonnement, téléphone)</small></td><td><span class="b ok">Remboursée</span> prorata pro</td><td><span class="b ok">Remboursée</span> prorata pro</td></tr>
+<tr><td>Formation, frais administratifs <small>(carte VTC…)</small></td><td><span class="b ok">Remboursée</span></td><td><span class="b ok">Remboursée</span></td></tr>
+<tr class="conf"><td>Réparation après accident <span class="tri">▲</span></td><td><span class="b man">Validation manuelle</span> constat, facture garage, décompte assureur</td><td><span class="b ok">Remboursée</span></td></tr>
+<tr><td>Carburant, recharge</td><td><span class="b no">Non remboursée</span> couverte par le barème</td><td><span class="b ok">Remboursée</span> prorata pro</td></tr>
+<tr><td>Entretien et réparations <small>(y c. panne sans accident)</small></td><td><span class="b no">Non remboursée</span> couverte par le barème</td><td><span class="b ok">Remboursée</span> prorata pro</td></tr>
+<tr><td>Pneus</td><td><span class="b no">Non remboursée</span> couverte par le barème</td><td><span class="b ok">Remboursée</span> prorata pro</td></tr>
+<tr><td>Consommables d'entretien</td><td><span class="b no">Non remboursée</span> couverte par le barème</td><td><span class="b ok">Remboursée</span> prorata pro</td></tr>
+<tr><td>Assurance</td><td><span class="b no">Non remboursée</span> couverte par le barème</td><td><span class="b ok">Remboursée</span> prorata pro, sans TVA</td></tr>
+<tr class="conf"><td>Nettoyage du véhicule <span class="tri">▲</span></td><td><span class="b no">Non remboursée</span> couverte par le barème</td><td><span class="b ok">Remboursée</span> prorata pro</td></tr>
+<tr class="conf"><td>Loyer LLD/LOA <small>(contrat au nom du chauffeur, y c. loueurs partenaires et premier loyer majoré)</small> <span class="tri">▲</span></td><td><span class="b no">Non remboursée</span> couverte par le barème</td><td><span class="b ok">Remboursée</span> prorata pro</td></tr>
+<tr><td>Frais de restitution LLD/LOA <small>(remise en état, km excédentaires)</small></td><td><span class="b no">Non remboursée</span> couverte par le barème ; accident : validation manuelle</td><td><span class="b ok">Remboursée</span> prorata pro</td></tr>
+<tr><td>Achat de véhicule <sup>(1)</sup></td><td><span class="b no">Non remboursée</span> pas une charge</td><td><span class="b no">Non remboursée</span> pas une charge</td></tr>
+<tr><td>Repas</td><td><span class="b no">Non remboursée</span> couverte par l'allocation repas</td><td><span class="b ok">Remboursée</span> plafond 30 € TTC par repas</td></tr>
+<tr><td>Dépôt de garantie, levée d'option</td><td><span class="b no">Non remboursée</span> pas une charge</td><td><span class="b no">Non remboursée</span> pas une charge</td></tr>
+<tr><td>Autre</td><td><span class="b man">Validation manuelle</span></td><td><span class="b man">Validation manuelle</span></td></tr>
+</tbody>
+</table>
+
+<div class="legend">
+  <p><b>Non remboursée — couverte par le barème</b> ou <b>par l'allocation repas</b> : dépense professionnelle déjà indemnisée par le forfait. <b>Non remboursée — pas une charge</b> : non remboursable dans aucun régime.</p>
+  <p><span class="sq"></span><span class="tri">▲</span> <b>Lignes en bleu, position à confirmer :</b> nettoyage au forfaitaire, réparation après accident, barème du locataire LLD/LOA et premier loyer majoré.</p>
+  <p><b>(1) Achat de véhicule :</b> le chauffeur est propriétaire de son véhicule ; sa facture d'achat est celle d'un bien personnel et ne peut pas être prise en compte, quel que soit le régime. Au régime forfaitaire, l'usure du véhicule est déjà couverte par le barème kilométrique. Au régime des frais réels, le véhicule n'appartient pas à la coopérative : son prix d'achat n'est pas remboursé.</p>
+  <p style="margin-left:14px"><b>Exception — véhicule acquis par la coopérative.</b> Dans le cadre d'une convention, la coopérative peut acquérir le véhicule neuf du chauffeur, par exemple avec un crédit vendeur. La TVA sur l'achat n'est déductible que si les trois conditions sont réunies : facture d'achat au nom de la coopérative, coopérative mentionnée sur la carte grise, véhicule inscrit à l'actif immobilisé de la coopérative. La convention fixe à l'avance les conditions de sortie du véhicule de l'actif, en tenant compte de la plus-value ou de la moins-value. Le loyer est alors déduit du chiffre d'affaires du chauffeur : il ne passe pas par une note de frais. Le véhicule étant détenu par la coopérative, le chauffeur relève des frais réels, sans barème kilométrique (guide DEP-001, § 4, § 6.1 et § 7).</p>
+</div>
+
+<div class="foot"><span>Stairling · Document de travail</span><span>14/12/2026</span></div>
+</body>
+</html>

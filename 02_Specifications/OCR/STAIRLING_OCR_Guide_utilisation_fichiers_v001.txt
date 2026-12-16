@@ -1,0 +1,239 @@
+STAIRLING — OCR DES FACTURES PAR MODÈLE MULTIMODAL
+Guide d'utilisation des fichiers du dossier 02_Specifications/OCR
+Version v001 — 16 décembre 2026
+
+====================================================================================================
+1. OBJET
+====================================================================================================
+
+Ce guide explique à quoi servent les trois fichiers de référence de l'OCR des factures, dans quel
+ordre les lire, et comment s'en servir pour développer, configurer et vérifier le composant qui
+lit une facture ou un ticket (PDF ou photo) avec un modèle multimodal.
+
+Les trois fichiers :
+
+  A. STAIRLING_Extraction_Factures_Multimodale_v001_draft_2.docx
+     -> la spécification du composant : COMMENT lire une pièce.
+
+  B. STAIRLING_Format_Facture_OCR_v001_draft_16.docx
+     -> la spécification du format d'échange : CE QUE le composant doit produire.
+
+  C. Les deux schémas JSON du format :
+       STAIRLING_Format_Facture_OCR_enveloppe_v001.schema.json
+       STAIRLING_Format_Facture_OCR_invoice_v001.schema.json
+     -> le contrôle automatique que la sortie respecte le format.
+
+En une phrase : A décrit la machine, B décrit le produit fini, C vérifie le produit fini.
+
+
+====================================================================================================
+2. ORDRE DE LECTURE CONSEILLÉ
+====================================================================================================
+
+  1) Format, sections 1 à 3 (B)     : principes, structure du document d'échange.
+  2) Extraction, sections 1 à 3 (A) : périmètre et chaîne de traitement en 9 étapes.
+  3) Extraction, sections 4 et 5 (A): appel au modèle et profil de lecture.
+  4) Extraction, sections 6 à 8 (A) : conversion, contrôles, aiguillage.
+  5) Format, sections 4 à 8 (B)     : détail des blocs, nombres, catégories, rattachement.
+  6) Extraction, sections 10, 13 et 15 (A) : fiches de lecture, recette, points ouverts.
+
+
+====================================================================================================
+3. FICHIER A — STAIRLING_Extraction_Factures_Multimodale_v001_draft_2.docx
+====================================================================================================
+
+Rôle : spécification du composant qui transforme une pièce (PDF, photo) en document d'échange.
+C'est le document de travail du développeur.
+
+3.1 La chaîne de traitement (section 3)
+---------------------------------------
+Une pièce traverse neuf étapes. Une seule fait appel au modèle (E2). Tout le reste est du code.
+
+  Étape  Fait par   Contenu                                                     Voir
+  -----  ---------  ----------------------------------------------------------  ------------
+  E1     Code       Réception : type MIME, nombre de pages, empreinte SHA-256   § 3
+                    (clé de dédoublonnage), refus des formats non pris en charge
+  E2     Modèle     Lecture : un seul appel, toutes les pages ; le modèle        § 4 et § 5
+                    remplit le profil de lecture
+  E3     Code       Normalisation : nombres, identifiants, codes                § 6
+  E4     Code       Déductions (prix HT d'un prix TTC, numéros de ligne…),      § 6
+                    marquées « inferred »
+  E5     Code       Calculs exacts par catégorie et taux de TVA                 § 7.1
+  E6     Code       Contrôles BR-* et STAIRLING-*                               § 7.2
+  E7     Code       Rattachement : tenant, direction (achat ou vente),          § 6.4
+                    entrepreneur-salarié
+  E8     Code       Assemblage du document d'échange, validé par le schéma      Fichier C
+  E9     Code       Aiguillage : traitement automatique ou revue humaine        § 8
+
+Règle à retenir : le modèle LIT, le code CALCULE et DÉCIDE. Le modèle ne calcule jamais un
+montant qui n'est pas imprimé.
+
+3.2 Configurer l'appel au modèle (section 4)
+--------------------------------------------
+  § 4.1  Paramètres de l'appel : API, modèle, effort, réponse contrainte par un schéma JSON
+         (le profil de lecture), taille maximale de la réponse, repli en cas de refus.
+         Les valeurs retenues sont dans le tableau du § 4.1. L'effort et le choix du modèle
+         restent à fixer par mesure (points ouverts n° 1 et 2).
+  § 4.2  Ce qui est envoyé : le PDF ou les photos, TOUTES les pages dans le même appel,
+         puis les instructions système et les fiches de lecture.
+  § 4.3  Les instructions au modèle (règles de lecture). Elles doivent être conservées dans un
+         fichier versionné ; ce fichier n'existe pas encore (voir section 7 du présent guide).
+  § 4.4  Que faire de chaque réponse : réponse complète, refus, réponse tronquée, erreurs
+         réseau ou de requête.
+
+3.3 Le profil de lecture (section 5)
+------------------------------------
+Le modèle ne produit pas directement le document d'échange. Il remplit un formulaire plus simple,
+le « profil de lecture » : champs imprimés en chaînes décimales, null si absent, listes fermées
+pour les codes, catégorie de chaque ligne, statut de lecture de chaque champ important.
+Le code transforme ensuite ce profil en document d'échange (section 6).
+Le schéma JSON du profil est décrit au § 5.2 mais n'existe pas encore en fichier.
+
+3.4 Conversion, contrôles, aiguillage (sections 6 à 8)
+------------------------------------------------------
+  § 6    Correspondance champ par champ entre profil et format ; conversion des nombres en
+         entiers à l'échelle 2 SANS passer par un nombre à virgule flottante ; bloc extraction ;
+         rattachement ; correspondance indicative catégorie -> compte (Annexe C).
+  § 7    Calculs exacts (centimes, fractions) et contrôles : somme des lignes, total HT, base et
+         TVA par taux (tolérance 0,01 € sur la TVA), HT + TVA = TTC, pourboires, catégorie,
+         clés du SIREN, du SIRET et du n° de TVA.
+  § 8    Aiguillage selon validation.status : ok -> traitement automatique ; warning ou error ->
+         revue humaine (avec demande d'une nouvelle photo si la pièce est peu lisible).
+
+3.5 Fiches de lecture, recette, points ouverts (sections 10, 13, 15)
+--------------------------------------------------------------------
+  § 10   Fiches de lecture par type de document (Uber, Bolt, ticket de carburant…) : fichiers
+         YAML joints à l'appel, qui apprennent au modèle un type de pièce sans réentraînement.
+         Une fiche est une donnée, pas du code. Aucune fiche réelle n'existe encore.
+  § 13   Jeu d'essai, résultats attendus, mesures, non-régression : tout changement de modèle,
+         d'effort, d'instructions, de profil ou de fiche rejoue le jeu d'essai complet.
+  § 15   Points ouverts à trancher avant la mise en service.
+
+Attention : ce document se réfère au format « draft 15 ». Le dossier contient le draft 16 (fichier
+B). Vérifier que les sections 5 et 6 sont toujours alignées avant d'implémenter.
+
+
+====================================================================================================
+4. FICHIER B — STAIRLING_Format_Facture_OCR_v001_draft_16.docx
+====================================================================================================
+
+Rôle : définit le document JSON que produit le composant et que lisent tous les traitements en aval
+(écritures comptables, Event Store, e-reporting, tableaux de bord). C'est le contrat d'interface.
+
+Ce qu'il faut y trouver :
+
+  - Principe du pivot (§ 2.2) : les sources (PDF, photos, Factur-X, API) d'un côté, les traitements
+    de l'autre ; seul l'adaptateur d'entrée connaît la forme d'une source.
+  - Structure générale (§ 3) : un objet JSON unique en UTF-8 avec les blocs format,
+    format_version, numeric_encoding, document_id, invoice, extraction, validation, extensions.
+  - Le corps « invoice » suit le modèle sémantique de la norme EN 16931 ; tout ce qui n'est pas
+    la facture vit à côté (lecture OCR, contrôles, données STAIRLING).
+  - Ce qui est LU est séparé de ce qui est DÉDUIT (statut « inferred »).
+  - Nombres : entiers à l'échelle 2 (valeur x 100) déclarés dans numeric_encoding ; une valeur plus
+    précise reste une chaîne décimale.
+  - § 8.2 : rattachement à l'entrepreneur-salarié (worker_id). Le passage de l'identifiant chez la
+    plateforme au worker_id se fait dans le système d'information, par une table de
+    correspondance, jamais dans le document.
+  - § 8.3 : catégories STAIRLING des lignes (CARBURANT, PEAGE, STATIONNEMENT…), déduites et non
+    imprimées ; elles déterminent le compte de charge ou de produit.
+  - Règles de contrôle (§ 7) et règles de version (§ 9) : ajouter un champ facultatif ne casse
+    jamais un lecteur existant.
+  - § 13 : correspondance avec les termes de la norme EN 16931.
+
+
+====================================================================================================
+5. FICHIERS C — LES DEUX SCHÉMAS JSON
+====================================================================================================
+
+  STAIRLING_Format_Facture_OCR_enveloppe_v001.schema.json
+     Identifiant : urn:stairling:ocr-invoice:1.0.0
+     Valide le document complet. Champs obligatoires : format, format_version, document_id,
+     invoice, extraction.
+
+  STAIRLING_Format_Facture_OCR_invoice_v001.schema.json
+     Identifiant : urn:stairling:ocr-invoice:invoice:1.0.0
+     Valide le corps « invoice » (EN 16931). Champs obligatoires : number, issue_date, type_code,
+     currency_code, process_control, seller, buyer, totals, vat_break_down, lines.
+
+Points techniques :
+  - Les deux schémas suivent JSON Schema 2020-12 ; le schéma invoice utilise $dynamicRef. Il faut
+    un validateur qui prend en charge la version 2020-12 complète.
+  - Le schéma enveloppe appelle le schéma invoice par son identifiant (URN), pas par un chemin de
+    fichier : il faut charger LES DEUX schémas dans le validateur.
+
+Utilisation : à l'étape E8, tout document produit doit passer le schéma enveloppe avant d'être
+transmis. Le même contrôle sert en recette et en non-régression.
+
+Exemple de validation en Python (bibliothèque jsonschema 4.18 ou plus récente) :
+
+----------------------------------------------------------------------------------------------------
+import json, sys
+from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
+
+d = "02_Specifications/OCR"
+env = json.load(open(f"{d}/STAIRLING_Format_Facture_OCR_enveloppe_v001.schema.json", encoding="utf-8"))
+inv = json.load(open(f"{d}/STAIRLING_Format_Facture_OCR_invoice_v001.schema.json", encoding="utf-8"))
+registry = Registry().with_resources([
+    (env["$id"], Resource.from_contents(env)),
+    (inv["$id"], Resource.from_contents(inv)),
+])
+validator = Draft202012Validator(env, registry=registry)
+
+for fichier in sys.argv[1:]:
+    doc = json.load(open(fichier, encoding="utf-8"))
+    erreurs = list(validator.iter_errors(doc))
+    print(("VALIDE  " if not erreurs else f"{len(erreurs)} ERREUR(S)  ") + fichier)
+    for e in erreurs:
+        print("   ", e.json_path, "—", e.message)
+----------------------------------------------------------------------------------------------------
+
+Ce script a été testé le 16/12/2026 : les cinq documents JSON du dossier OCR (exemples Uber,
+Uber en décimal, carburant, et les deux versions du ticket T-0482) sont valides, et un document
+volontairement faussé (numéro de facture supprimé, taux de TVA non numérique) est rejeté avec
+deux erreurs.
+
+
+====================================================================================================
+6. AUTRES FICHIERS DU DOSSIER ET D'À CÔTÉ
+====================================================================================================
+
+Dans 02_Specifications/OCR :
+  STAIRLING_Format_Facture_OCR_exemple_uber_v001.json          sortie attendue, facture Uber
+  STAIRLING_Format_Facture_OCR_exemple_uber_decimal_v001.json  la même, en nombres décimaux
+  STAIRLING_Format_Facture_OCR_exemple_carburant_v001.json     sortie attendue, ticket carburant
+  STAIRLING_Ticket_Carburant_T-0482_multitaux_v002.json        ticket réel à plusieurs taux
+  STAIRLING_Ticket_Carburant_T-0482_corrige_v001.json          sa version corrigée
+  STAIRLING_Note_Ecarts_Ticket_Carburant_T-0482_v001.docx      analyse des écarts de lecture
+  *_pivot_v001, *_schemas_v001, *_structure_v001 (.png, .svg)  schémas illustratifs du format
+  -> Les exemples JSON sont les premiers cas du jeu d'essai.
+
+En aval, dans 02_Specifications :
+  STAIRLING_Event_Payload_FACTURE_ACHAT_v001_draft_4.md   événement d'achat construit à partir du
+                                                          document OCR ; 12 catégories de dépenses
+  STAIRLING_Event_Payload_FACTURE_VENTE_v001_draft_4.md   même chose pour les ventes
+  STAIRLING_Controle_Facture_v001_draft_2.md              contrôles dans l'Event Store
+  STAIRLING_Processus_Integration_Pieces_Comptables_v001_draft_4.docx  processus de bout en bout
+
+Règles comptables : 01_Cadrage/STAIRLING_SIC_Annexe_C_Frais_Professionnels-v001_draft_8.docx
+(comptes de charges des dépenses du chauffeur).
+
+
+====================================================================================================
+7. CE QUI MANQUE POUR METTRE EN SERVICE
+====================================================================================================
+
+  1. Instructions système versionnées (texte envoyé au modèle)          décrites au § 4.3 de A
+  2. Schéma JSON du profil de lecture (réponse contrainte du modèle)    décrit au § 5 de A
+  3. Fiches de lecture YAML réelles et leur schéma                      décrites au § 10 de A
+  4. Jeu d'essai complet avec sorties attendues et seuils de service    décrit au § 13 de A
+  5. Table de correspondance identifiant plateforme -> worker_id        décrite au § 8.2 de B
+  6. Prototype de code (le prototype Go du 26/10/2026 n'est pas dans le dépôt et utilisait une
+     méthode abandonnée depuis, le « faux outil » ; voir § 4.4 et § 14 de A)
+
+Points ouverts à trancher (§ 15 de A) : effort du modèle (n° 1), choix d'un modèle moins cher
+(n° 2), catégorie pour les repas (n° 3), lavage absent de l'Annexe C (n° 4), identifiant à clé
+invalide (n° 5), conversion de la confiance (n° 6), montage des fiches de lecture (n° 11).
+
+À aligner : la correspondance catégorie -> compte (§ 6 de A) utilise des racines à quatre chiffres
+(6061{NOM}) ; la règle de l'Annexe B demande une racine de cinq chiffres suivie du suffixe.

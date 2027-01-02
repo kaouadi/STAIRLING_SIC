@@ -1,9 +1,9 @@
 Bonjour Sylvain, merci pour ta comparaison. Voici mes réponses à tes 11 points. Les règles sont à jour dans ces trois fichiers :
 
-[C] STAIRLING_SIC_Annexe_C_Frais_Professionnels-v001_draft_12.docx (remplace le draft_9)
-https://drive.google.com/file/d/1dqp2KfLZPNf-Nf2mzAqZyvjL3gmwPZqZ/view
-[SIC] STAIRLING_SIC-v002_draft_10.docx
-https://drive.google.com/file/d/1VfmGHiPhoSgoJXW1KILQEHCoItqKhlpF/view
+[C] STAIRLING_SIC_Annexe_C_Frais_Professionnels-v001_draft_13.docx (remplace le draft_9)
+https://drive.google.com/file/d/1_oVs0kW6sv8Ce_nr4jNfs-SydBeTbMw2/view
+[SIC] STAIRLING_SIC-v002_draft_11.docx
+https://drive.google.com/file/d/1uGpaHkEML31OqMlJ8T5LGnsgSlz7RRN5/view
 [Guide] STAIRLING_Principes_Guide_Traitement_Depenses_Professionnelles-v002_draft_6.docx
 https://drive.google.com/file/d/1tu4-2V66r_8wx6pRAX9Uxr7D9qGrc4KZ/view
 
@@ -37,7 +37,7 @@ https://drive.google.com/file/d/1tu4-2V66r_8wx6pRAX9Uxr7D9qGrc4KZ/view
 10. Régime : un changement par année fiscale, un deuxième à titre exceptionnel, à effet du mois suivant. Le chauffeur demande, la coopérative valide.
 → [C] § 4.1 ; [Guide] § 8.1
 
-11. Paiement : un seul virement par mois pour le net et les frais, suivis séparément. Le contrôle de solvabilité reste éteint jusqu'à l'avis de la DAF et de l'avocat.
+11. Paiement : on garde tes deux virements par mois, un pour le net (42100) et un pour les frais (42110). Les acomptes restent des virements à part, en cours de mois. Le contrôle de solvabilité reste éteint jusqu'à l'avis de la DAF et de l'avocat.
 → [C] § 4.3 et 6.5
 
 Encore ouverts ([C] § 11) : C3, TVA sur les repas (expert-comptable ; en attendant, suis [C] et non [SIC] § 6.5.4) ; C9, solde (DAF et avocat) ; C11, compensation (avocat, ne construis rien). Garde les numéros de comptes paramétrables : l'expert-comptable doit en confirmer certains.

@@ -1,6 +1,6 @@
 Bonjour Sylvain, merci, c'est bien ça pour les acomptes. J'ai corrigé l'Annexe D avec tes trois points :
-STAIRLING_SIC_Annexe_D_Paie-v001_draft_3.docx (remplace le draft_1)
-https://drive.google.com/file/d/1yw_KFrE_f1fZfKWidSDThV9xMf5ePxvy/view
+STAIRLING_SIC_Annexe_D_Paie-v001_draft_4.docx (remplace le draft_1)
+https://drive.google.com/file/d/1cbuw2VYFfNrMXiO2U7XYqglI6Bpk0u8h/view
 
 1. Virement de fin de mois : date de l'ordre, donc 31/01, et retenue sur le bulletin de janvier, car l'acompte paie le travail de janvier. L'écart avec la date de règlement est suivi au rapprochement bancaire. Si le virement est rejeté, l'écriture est contrepassée.
 → § 3.2 et contrôle P3

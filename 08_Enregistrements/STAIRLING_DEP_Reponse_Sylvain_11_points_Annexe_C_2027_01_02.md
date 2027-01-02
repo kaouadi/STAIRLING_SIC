@@ -40,6 +40,5 @@ https://drive.google.com/file/d/1tu4-2V66r_8wx6pRAX9Uxr7D9qGrc4KZ/view
 11. Paiement : on garde tes deux virements par mois, un pour le net (42100) et un pour les frais (42110). Les acomptes restent des virements à part, en cours de mois. Le contrôle de solvabilité reste éteint jusqu'à l'avis de la DAF et de l'avocat.
 → [C] § 4.3 et 6.5
 
-Encore ouverts ([C] § 11) : C3, TVA sur les repas (expert-comptable ; en attendant, suis [C] et non [SIC] § 6.5.4) ; C9, solde (DAF et avocat) ; C11, compensation (avocat, ne construis rien). Garde les numéros de comptes paramétrables : l'expert-comptable doit en confirmer certains.
 
-Commence par les points 1, 2 et 3. Pour fixer les taux du point 6, j'ai besoin du CA HT exact par chauffeur et par mois, de janvier à septembre 2026. Quand peux-tu me l'envoyer ?
+Commence par les points 1, 2 et 3. Pour fixer les taux du point 6

@@ -2,8 +2,8 @@ Bonjour Sylvain, merci pour ta comparaison. Voici mes réponses à tes 11 points
 
 [C] STAIRLING_SIC_Annexe_C_Frais_Professionnels-v001_draft_13.docx (remplace le draft_9)
 https://drive.google.com/file/d/1_oVs0kW6sv8Ce_nr4jNfs-SydBeTbMw2/view
-[SIC] STAIRLING_SIC-v002_draft_11.docx
-https://drive.google.com/file/d/1uGpaHkEML31OqMlJ8T5LGnsgSlz7RRN5/view
+[SIC] STAIRLING_SIC-v002_draft_12.docx
+https://drive.google.com/file/d/174zyE9Boq043aKZ8f1piDnfqlWocCUbz/view
 [Guide] STAIRLING_Principes_Guide_Traitement_Depenses_Professionnelles-v002_draft_6.docx
 https://drive.google.com/file/d/1tu4-2V66r_8wx6pRAX9Uxr7D9qGrc4KZ/view
 
@@ -41,4 +41,4 @@ https://drive.google.com/file/d/1tu4-2V66r_8wx6pRAX9Uxr7D9qGrc4KZ/view
 → [C] § 4.3 et 6.5
 
 
-Commence par les points 1, 2 et 3. Pour fixer les taux du point 6
+Commence par les points 1, 2 et 3. Pour fixer les taux du point 6, j'ai besoin du CA HT exact par chauffeur et par mois, de janvier à septembre 2026. Quand peux-tu me l'envoyer ?

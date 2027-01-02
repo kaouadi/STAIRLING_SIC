@@ -1,6 +1,6 @@
 Bonjour Sylvain, merci pour ta comparaison. J'ai mis à jour l'Annexe C, le SIC et le guide des dépenses professionnelles (DEP-001) :
 • Annexe C draft_11 (remplace le draft_9 que tu as utilisé) : https://drive.google.com/file/d/1dsv4nSmwYLj6w8jH-V9mmoEQGZKCtsLa/view
-• SIC v002 draft_9 : https://drive.google.com/file/d/16Jijs_rBJO9mFcdA1IlyALwKBqBoUK7Z/view
+• SIC v002 draft_9 : https://drive.google.com/file/d/1TA0OMJQMC8GQH5qaDr0fcka7E5H1NJH_/view
 • Guide des dépenses v002 draft_6 : https://drive.google.com/file/d/1tu4-2V66r_8wx6pRAX9Uxr7D9qGrc4KZ/view
 
 Mes réponses, dans ton ordre :

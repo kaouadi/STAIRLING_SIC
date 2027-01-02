@@ -8,11 +8,11 @@ Sylvain, trois compléments à mes messages précédents.
 - Taux : 15 % du CA HT après commission des plateformes, hors pourboires (base détaillée : Annexe B § 4.3)
 
 Utilise ces versions :
-SIC draft_12 (remplace le draft_11) : https://drive.google.com/file/d/174zyE9Boq043aKZ8f1piDnfqlWocCUbz/view
-Annexe A draft_4 : https://drive.google.com/file/d/1gPEScm9ZMYDz3OeH99J6oeA22CuLgBPE/view
+SIC draft_13 (remplace le draft_11) : https://drive.google.com/file/d/1ceHZdVvrPoLO9uCG8PLfObLrKcbUjDlF/view
+Annexe A draft_5 : https://drive.google.com/file/d/1SEmmki8PqcOJ4SLBXMk8qV0PXfMoBE5A/view
 
 Pour les comptes de ventes et de TVA par plateforme, suis l'Annexe B : le SIC n'est pas encore à jour sur ces points.
-Le rythme de l'écriture de commission (chaque jour ou chaque mois) reste à confirmer, je reviens vers toi.
+L'écriture de commission est passée chaque jour, avec l'écriture de vente, puis régularisée si le relevé de la plateforme montre un écart (Annexe B § 8.1 et 8.5).
 
 2. Plafonds (point 6) : j'ai besoin du CA HT exact par chauffeur et par mois, de janvier à septembre 2026, pour fixer les taux. Quand peux-tu me l'envoyer ?
 

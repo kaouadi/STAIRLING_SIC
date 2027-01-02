@@ -1,9 +1,9 @@
 Bonjour Sylvain, merci pour ta comparaison. Voici mes réponses à tes 11 points. Les règles sont à jour dans ces trois fichiers :
 
-[C] STAIRLING_SIC_Annexe_C_Frais_Professionnels-v001_draft_11.docx (remplace le draft_9)
-https://drive.google.com/file/d/1dsv4nSmwYLj6w8jH-V9mmoEQGZKCtsLa/view
-[SIC] STAIRLING_SIC-v002_draft_9.docx
-https://drive.google.com/file/d/1TA0OMJQMC8GQH5qaDr0fcka7E5H1NJH_/view
+[C] STAIRLING_SIC_Annexe_C_Frais_Professionnels-v001_draft_12.docx (remplace le draft_9)
+https://drive.google.com/file/d/1dqp2KfLZPNf-Nf2mzAqZyvjL3gmwPZqZ/view
+[SIC] STAIRLING_SIC-v002_draft_10.docx
+https://drive.google.com/file/d/1VfmGHiPhoSgoJXW1KILQEHCoItqKhlpF/view
 [Guide] STAIRLING_Principes_Guide_Traitement_Depenses_Professionnelles-v002_draft_6.docx
 https://drive.google.com/file/d/1tu4-2V66r_8wx6pRAX9Uxr7D9qGrc4KZ/view
 
